@@ -340,7 +340,7 @@ def main(argv: list[str] | None = None) -> int:
     lock = FileLock(settings.var_dir / "collector.lock")
     if not lock.acquire():
         logger.warn("another collector run holds the lock; skipping")
-        return 2
+        return 0
 
     try:
         http = HttpClient(settings, logger, load_etags(settings))

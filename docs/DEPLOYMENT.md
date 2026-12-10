@@ -52,9 +52,10 @@ journalctl -u meteo-collector.service -f
 
 Cron fallback: `deploy/crontab.example`.
 
-`scripts/run.sh` takes an exclusive `flock` on `var/collector.lock`, and the service
+`scripts/run.sh` takes an exclusive `flock` on `var/run.lock`, and the service
 also wraps it in `flock` on `/tmp/meteo-observations.lock`, so overlapping runs exit
-without work. `scripts/bootstrap.sh` is safe to re-run; it only fills gaps.
+without work. The collector itself also locks `var/collector.lock` when invoked directly.
+`scripts/bootstrap.sh` is safe to re-run; it only fills gaps.
 
 ## Environment (`/home/ubuntu/.meteo-observations-env`)
 
@@ -82,8 +83,8 @@ git status --porcelain
 
 - **Torn last line** after a crash: `read_jsonl` ignores it; the next append repairs the
   file. `verify` reports if any record is unparsable.
-- **Stuck lock**: delete `var/collector.lock` only if no run is active (stale takeover
-  after 30 minutes).
+- **Stuck lock**: delete `var/collector.lock` or `var/run.lock` only if no run is active
+  (stale takeover after 30 minutes).
 - **Push rejected**: the collector rebases and retries three times, then leaves the
   commit local for the next run. Never force-push data branches.
 - **Missed days**: `scripts/bootstrap.sh` backfills the station history the server still
