@@ -1,14 +1,14 @@
 [Unit]
 Description=meteo.gov.lk observations archive collector
-After=network-online.target
 Wants=network-online.target
+After=network-online.target
 
 [Service]
 Type=oneshot
-User=meteo
-Group=meteo
-WorkingDirectory=/opt/meteo-collector
-EnvironmentFile=/etc/meteo/env
-ExecStart=/opt/meteo-collector/scripts/run.sh
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/home/ubuntu/meteo-observations-archive
+EnvironmentFile=/home/ubuntu/.meteo-observations-env
+ExecStart=/usr/bin/flock -n /tmp/meteo-observations.lock /home/ubuntu/meteo-observations-archive/scripts/run.sh
 TimeoutStartSec=570
 Nice=10

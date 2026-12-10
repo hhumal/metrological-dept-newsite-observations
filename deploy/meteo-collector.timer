@@ -3,9 +3,8 @@ Description=Run the meteo.gov.lk archive collector every 10 minutes
 
 [Timer]
 OnCalendar=*:0/10
+AccuracySec=1s
 Persistent=true
-RandomizedDelaySec=30
-AccuracySec=30
 Unit=meteo-collector.service
 
 [Install]

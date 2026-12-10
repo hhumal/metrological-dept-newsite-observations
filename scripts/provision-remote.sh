@@ -33,7 +33,7 @@ echo "2/4 first pass: packages, user and deploy key (stops before the key exists
 "${SSH[@]}" "sudo NONINTERACTIVE=1 bash $REMOTE_TMP" || true
 
 echo "3/4 adding the deploy key to GitHub"
-"${SSH[@]}" "sudo cat /home/meteo/.ssh/meteo_deploy.pub" > /tmp/meteo_deploy.pub
+"${SSH[@]}" "sudo cat /home/ubuntu/.ssh/meteo_observations_deploy.pub" > /tmp/meteo_deploy.pub
 gh repo deploy-key add /tmp/meteo_deploy.pub -R "$REPO_SLUG" --title "$KEY_TITLE" --allow-write \
   || echo "deploy key not added (already present?); continuing"
 rm -f /tmp/meteo_deploy.pub

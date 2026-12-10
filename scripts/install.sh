@@ -5,11 +5,11 @@ set -euo pipefail
 # Inert until run manually on the VPS.
 
 REPO_URL="${REPO_URL:-https://github.com/hhumal/metrological-dept-newsite-observations.git}"
-INSTALL_DIR="${INSTALL_DIR:-/opt/meteo-collector}"
-SERVICE_USER="${SERVICE_USER:-meteo}"
-ENV_DIR="/etc/meteo"
-LOG_DIR="/var/log/meteo"
-KEY_PATH="/home/${SERVICE_USER}/.ssh/meteo_deploy"
+INSTALL_DIR="${INSTALL_DIR:-/home/ubuntu/meteo-observations-archive}"
+SERVICE_USER="${SERVICE_USER:-ubuntu}"
+LOG_DIR="${LOG_DIR:-/home/ubuntu/meteo-observations-archive-logs}"
+ENV_FILE="${ENV_FILE:-/home/${SERVICE_USER}/.meteo-observations-env}"
+KEY_PATH="${KEY_PATH:-/home/${SERVICE_USER}/.ssh/meteo_observations_deploy}"
 
 if [[ "$(id -u)" -ne 0 ]]; then
   echo "run as root (sudo bash scripts/install.sh)" >&2
@@ -24,12 +24,11 @@ if ! id "$SERVICE_USER" >/dev/null 2>&1; then
 fi
 
 install -d -o "$SERVICE_USER" -g "$SERVICE_USER" "$LOG_DIR"
-install -d -o "$SERVICE_USER" -g "$SERVICE_USER" "$ENV_DIR"
 install -d -o "$SERVICE_USER" -g "$SERVICE_USER" "$(dirname "$KEY_PATH")"
 chmod 700 "$(dirname "$KEY_PATH")"
 
 if [[ ! -f "$KEY_PATH" ]]; then
-  sudo -u "$SERVICE_USER" ssh-keygen -t ed25519 -N "" -C "meteo-collector@$(hostname)" -f "$KEY_PATH"
+  sudo -u "$SERVICE_USER" ssh-keygen -t ed25519 -N "" -C "meteo-observations-archive@$(hostname)" -f "$KEY_PATH"
 fi
 
 if [[ "${NONINTERACTIVE:-0}" != "1" ]]; then
@@ -59,23 +58,23 @@ if [[ ! -d "$INSTALL_DIR/.git" ]]; then
   sudo -u "$SERVICE_USER" env GIT_SSH_COMMAND="ssh -i $KEY_PATH -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new" git clone "$REPO_URL" "$INSTALL_DIR"
 fi
 
-sudo -u "$SERVICE_USER" git -C "$INSTALL_DIR" config user.name "Meteo Archiver"
-sudo -u "$SERVICE_USER" git -C "$INSTALL_DIR" config user.email "meteo-archiver@users.noreply.github.com"
+sudo -u "$SERVICE_USER" git -C "$INSTALL_DIR" config user.name "meteo-observations-bot"
+sudo -u "$SERVICE_USER" git -C "$INSTALL_DIR" config user.email "archive@hydrology-archive"
 sudo -u "$SERVICE_USER" git -C "$INSTALL_DIR" config core.autocrlf false
 sudo -u "$SERVICE_USER" git -C "$INSTALL_DIR" config commit.gpgsign false
 
-cat > "${ENV_DIR}/env" <<EOF
+cat > "$ENV_FILE" <<EOF
 METEO_REPO_DIR=${INSTALL_DIR}
 METEO_PUSH=1
 METEO_COMMIT_MIN=60
 GIT_SSH_COMMAND=ssh -i ${KEY_PATH} -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new
 EOF
-chown "$SERVICE_USER:$SERVICE_USER" "${ENV_DIR}/env"
-chmod 600 "${ENV_DIR}/env"
+chown "$SERVICE_USER:$SERVICE_USER" "$ENV_FILE"
+chmod 600 "$ENV_FILE"
 
 install -m 0644 "$INSTALL_DIR/deploy/meteo-collector.service" /etc/systemd/system/meteo-collector.service
 install -m 0644 "$INSTALL_DIR/deploy/meteo-collector.timer" /etc/systemd/system/meteo-collector.timer
-install -m 0644 "$INSTALL_DIR/deploy/logrotate.conf" /etc/logrotate.d/meteo-collector
+install -m 0644 "$INSTALL_DIR/deploy/logrotate.conf" /etc/logrotate.d/meteo-observations-archive
 systemctl daemon-reload
 systemctl enable --now meteo-collector.timer
 
