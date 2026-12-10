@@ -46,6 +46,9 @@ class Git:
         staged = self.run("diff", "--cached", "--name-only")
         if not staged.stdout.strip():
             return "noop"
+        stat = self.run("diff", "--cached", "--shortstat").stdout.strip()
+        if stat:
+            message = f"{message}\n\nStaged: {stat}"
         commit = self.run("commit", "-m", message)
         if commit.returncode != 0:
             raise RuntimeError(f"git commit failed: {commit.stderr.strip()}")
