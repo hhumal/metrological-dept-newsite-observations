@@ -1,4 +1,5 @@
 var/
+New_VPS/
 __pycache__/
 *.pyc
 .venv/

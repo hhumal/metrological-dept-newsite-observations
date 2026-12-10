@@ -32,17 +32,25 @@ if [[ ! -f "$KEY_PATH" ]]; then
   sudo -u "$SERVICE_USER" ssh-keygen -t ed25519 -N "" -C "meteo-collector@$(hostname)" -f "$KEY_PATH"
 fi
 
-cat <<EOF
+if [[ "${NONINTERACTIVE:-0}" != "1" ]]; then
+  cat <<EOF
 
 Add this deploy key to the repository (Settings -> Deploy keys -> Allow write access):
 
 $(cat "${KEY_PATH}.pub")
 
 EOF
-read -r -p "Press Enter after the key is added... " _
+  read -r -p "Press Enter after the key is added... " _
+else
+  echo "NONINTERACTIVE=1: expecting the deploy key to be added already"
+  echo "$(cat "${KEY_PATH}.pub")"
+fi
 
 until sudo -u "$SERVICE_USER" env GIT_SSH_COMMAND="ssh -i $KEY_PATH -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new" git ls-remote "$REPO_URL" >/dev/null 2>&1; do
   echo "cannot reach $REPO_URL yet; check the deploy key" >&2
+  if [[ "${NONINTERACTIVE:-0}" == "1" ]]; then
+    exit 1
+  fi
   read -r -p "Press Enter to retry... " _
 done
 
