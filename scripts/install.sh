@@ -4,7 +4,7 @@ set -euo pipefail
 # Provisions a Debian/Ubuntu VPS to run the collector every 10 minutes.
 # Inert until run manually on the VPS.
 
-REPO_URL="${REPO_URL:-https://github.com/hhumal/metrological-dept-newsite-observations.git}"
+REPO_URL="${REPO_URL:-git@github.com:hhumal/metrological-dept-newsite-observations.git}"
 INSTALL_DIR="${INSTALL_DIR:-/home/ubuntu/meteo-observations-archive}"
 SERVICE_USER="${SERVICE_USER:-ubuntu}"
 LOG_DIR="${LOG_DIR:-/home/ubuntu/meteo-observations-archive-logs}"
@@ -58,6 +58,7 @@ if [[ ! -d "$INSTALL_DIR/.git" ]]; then
   sudo -u "$SERVICE_USER" env GIT_SSH_COMMAND="ssh -i $KEY_PATH -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new" git clone "$REPO_URL" "$INSTALL_DIR"
 fi
 
+sudo -u "$SERVICE_USER" git -C "$INSTALL_DIR" remote set-url origin "$REPO_URL"
 sudo -u "$SERVICE_USER" git -C "$INSTALL_DIR" config user.name "meteo-observations-bot"
 sudo -u "$SERVICE_USER" git -C "$INSTALL_DIR" config user.email "archive@hydrology-archive"
 sudo -u "$SERVICE_USER" git -C "$INSTALL_DIR" config core.autocrlf false
@@ -67,7 +68,7 @@ cat > "$ENV_FILE" <<EOF
 METEO_REPO_DIR=${INSTALL_DIR}
 METEO_PUSH=1
 METEO_COMMIT_MIN=60
-GIT_SSH_COMMAND=ssh -i ${KEY_PATH} -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new
+GIT_SSH_COMMAND='ssh -i ${KEY_PATH} -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new'
 EOF
 chown "$SERVICE_USER:$SERVICE_USER" "$ENV_FILE"
 chmod 600 "$ENV_FILE"
