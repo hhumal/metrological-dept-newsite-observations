@@ -4,4 +4,6 @@
 *.md text eol=lf
 *.pdf binary
 *.png binary
+*.csv -text
 data/** linguist-generated=true
+exports/** linguist-generated=true

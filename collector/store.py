@@ -91,6 +91,17 @@ def write_atomic(path: Path, data) -> None:
     os.replace(tmp, path)
 
 
+def write_if_changed(path: Path, data: bytes) -> bool:
+    if path.exists():
+        try:
+            if path.read_bytes() == data:
+                return False
+        except OSError:
+            pass
+    write_atomic(path, data)
+    return True
+
+
 def read_json(path: Path, default=None):
     if not path.exists():
         return default

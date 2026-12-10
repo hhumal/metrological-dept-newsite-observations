@@ -1,0 +1,3 @@
+﻿station_id,location,district,river,latitude,longitude,datetime,datetime_utc,mm_24h,current_mm,last_record,last_record_utc,status
+ARGKELANI01,Thalduwa Estate,Kegalle,Kelani Ganga,6.97722,80.22305,2026-12-10 10:37:14,2026-12-10 05:07:14,2.5,0,2026-12-10 10:30:00,2026-12-10 05:00:00,
+ARGKELANI01,Thalduwa Estate,Kegalle,Kelani Ganga,6.97722,80.22305,2026-12-10 11:07:04,2026-12-10 05:37:04,2.5,0,2026-12-10 11:00:00,2026-12-10 05:30:00,

@@ -1,0 +1,3 @@
+﻿station_id,location,district,river,latitude,longitude,datetime,datetime_utc,mm_24h,current_mm,last_record,last_record_utc,status
+ARGKALU12,Keeragala Tea state,Rathnapura,Kalu Ganga,6.799167,80.357778,2026-12-10 10:37:14,2026-12-10 05:07:14,4.5,0,2026-12-10 09:00:00,2026-12-10 03:30:00,
+ARGKALU12,Keeragala Tea state,Rathnapura,Kalu Ganga,6.799167,80.357778,2026-12-10 11:07:04,2026-12-10 05:37:04,4.5,0,2026-12-10 11:00:00,2026-12-10 05:30:00,

@@ -37,7 +37,10 @@ class Git:
             return 0
 
     def commit(self, message: str) -> str:
-        add = self.run("add", "-A", "--", "data")
+        paths = [name for name in ("data", "exports") if (self.settings.repo_root / name).exists()]
+        if not paths:
+            return "noop"
+        add = self.run("add", "-A", "--", *paths)
         if add.returncode != 0:
             raise RuntimeError(f"git add failed: {add.stderr.strip()}")
         staged = self.run("diff", "--cached", "--name-only")

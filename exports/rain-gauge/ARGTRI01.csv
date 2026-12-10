@@ -1,0 +1,3 @@
+﻿station_id,location,district,river,latitude,longitude,datetime,datetime_utc,mm_24h,current_mm,last_record,last_record_utc,status
+ARGTRI01,ASC - Gomarankadawala,Trincomalee,Other,8.675238,80.958973,2026-12-10 10:37:14,2026-12-10 05:07:14,1,0,2026-12-01 16:40:00,2026-12-01 11:10:00,
+ARGTRI01,ASC - Gomarankadawala,Trincomalee,Other,8.675238,80.958973,2026-12-10 11:07:04,2026-12-10 05:37:04,1,0,2026-12-01 16:40:00,2026-12-01 11:10:00,

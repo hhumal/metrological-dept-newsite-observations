@@ -5,7 +5,7 @@ import json
 import sys
 from pathlib import Path
 
-from . import gitops
+from . import exporter, gitops
 from .config import Settings
 from .http import HttpClient
 from .locks import FileLock
@@ -29,6 +29,8 @@ LABELS = {
     "lightning": "lightning",
     "observation-reports": "reports",
     "rainfall-grid": "raster",
+    "csv-three-hourly": "csv-3h",
+    "csv-rain-gauge": "csv-gauge",
 }
 
 
@@ -134,7 +136,7 @@ def collect(ctx: Context, funcs: list) -> list[SourceResult]:
     return results
 
 
-def cmd_bootstrap(ctx: Context, settings: Settings) -> int:
+def cmd_bootstrap(ctx: Context, settings: Settings, do_export: bool = True) -> int:
     results = [
         three_hourly.collect_latest(ctx),
         three_hourly.collect_history(ctx),
@@ -150,15 +152,30 @@ def cmd_bootstrap(ctx: Context, settings: Settings) -> int:
             ],
         )
     )
+    if do_export:
+        results.extend(exporter.export_all(settings, ctx.logger))
     commit = commit_and_report(settings, ctx.logger, summarize("bootstrap: initial archive", results), force=True)
     return finish(settings, ctx.logger, "bootstrap", results, commit)
 
 
-def cmd_run(ctx: Context, settings: Settings, names: list[str]) -> int:
+def cmd_run(ctx: Context, settings: Settings, names: list[str], do_export: bool = True) -> int:
     results = collect(ctx, [SOURCE_FUNCS[name] for name in names])
+    if do_export:
+        results.extend(exporter.export_all(settings, ctx.logger))
     force = any(r.added > 0 and r.source in BINARY_SOURCES for r in results)
     commit = commit_and_report(settings, ctx.logger, summarize("data", results), force=force)
     return finish(settings, ctx.logger, "run", results, commit)
+
+
+def cmd_export(settings: Settings, logger: Logger) -> int:
+    results = exporter.export_all(settings, logger)
+    for result in results:
+        message = result.summary()
+        if result.error:
+            logger.error(message)
+        else:
+            logger.info(message)
+    return 1 if any(result.error for result in results) else 0
 
 
 def cmd_verify(settings: Settings, logger: Logger) -> int:
@@ -282,6 +299,7 @@ def build_parser() -> argparse.ArgumentParser:
     common.add_argument("--git", dest="git_enabled", action=argparse.BooleanOptionalAction, default=True)
     common.add_argument("--commit-interval-min", type=int)
     common.add_argument("--request-gap", type=float)
+    common.add_argument("--no-export", action="store_true", help="skip per-station CSV export")
     common.add_argument("--verbose", action="store_true")
 
     parser = argparse.ArgumentParser(prog="python -m collector")
@@ -292,6 +310,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("bootstrap", parents=[common], help="initial backfill and archive")
     sub.add_parser("run", parents=[common, run_parent], help="poll and archive new data")
+    sub.add_parser("export", parents=[common], help="write per-station CSV exports")
     sub.add_parser("verify", parents=[common], help="validate archived files")
     return parser
 
@@ -303,6 +322,9 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "verify":
         return cmd_verify(settings, logger)
+
+    if args.command == "export":
+        return cmd_export(settings, logger)
 
     if args.command == "run":
         names = list(SOURCE_FUNCS)
@@ -324,9 +346,9 @@ def main(argv: list[str] | None = None) -> int:
         http = HttpClient(settings, logger, load_etags(settings))
         ctx = Context(settings, http, logger)
         if args.command == "bootstrap":
-            code = cmd_bootstrap(ctx, settings)
+            code = cmd_bootstrap(ctx, settings, do_export=not args.no_export)
         else:
-            code = cmd_run(ctx, settings, names)
+            code = cmd_run(ctx, settings, names, do_export=not args.no_export)
         save_state(settings, http)
         return code
     finally:
