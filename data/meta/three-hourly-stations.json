@@ -1,0 +1,146 @@
+{
+  "330601": {
+    "district": "Hambantota",
+    "lat": 6.2847,
+    "lon": 81.1242,
+    "name": "Mattala"
+  },
+  "43404": {
+    "district": "Jaffna",
+    "lat": 9.6615,
+    "lon": 80.0255,
+    "name": "Jaffna"
+  },
+  "43410": {
+    "district": "Mullaitivu",
+    "lat": 9.2671,
+    "lon": 80.8142,
+    "name": "Mullaitivu"
+  },
+  "43413": {
+    "district": "Mannar",
+    "lat": 8.981,
+    "lon": 79.9044,
+    "name": "Mannar"
+  },
+  "43415": {
+    "district": "Vavuniya",
+    "lat": 8.7514,
+    "lon": 80.4971,
+    "name": "Vavuniya"
+  },
+  "43418": {
+    "district": "Trincomalee",
+    "lat": 8.5874,
+    "lon": 81.2152,
+    "name": "Trincomalee"
+  },
+  "43421": {
+    "district": "Anuradhapura",
+    "lat": 8.3114,
+    "lon": 80.4037,
+    "name": "Anuradhapura"
+  },
+  "43422": {
+    "district": "Anuradhapura",
+    "lat": 8.1069,
+    "lon": 80.4636,
+    "name": "Maha Illuppallama"
+  },
+  "43424": {
+    "district": "Puttalam",
+    "lat": 8.0333,
+    "lon": 79.8333,
+    "name": "Puttalam"
+  },
+  "43436": {
+    "district": "Batticaloa",
+    "lat": 7.717,
+    "lon": 81.6924,
+    "name": "Batticaloa"
+  },
+  "43441": {
+    "district": "Kurunegala",
+    "lat": 7.4867,
+    "lon": 80.3647,
+    "name": "Kurunegala"
+  },
+  "43444": {
+    "district": "Kandy",
+    "lat": 7.3314,
+    "lon": 80.635,
+    "name": "Kandy"
+  },
+  "43450": {
+    "district": "Gampaha",
+    "lat": 7.1696,
+    "lon": 79.8864,
+    "name": "Katunayake"
+  },
+  "43466": {
+    "district": "Colombo",
+    "lat": 6.9271,
+    "lon": 79.8612,
+    "name": "Colombo"
+  },
+  "43467": {
+    "district": "Colombo",
+    "lat": 6.8214,
+    "lon": 79.8864,
+    "name": "Ratmalana"
+  },
+  "43473": {
+    "district": "Nuwara Eliya",
+    "lat": 6.9497,
+    "lon": 80.7891,
+    "name": "Nuwara Eliya"
+  },
+  "43475": {
+    "district": "Ampara",
+    "lat": 6.8752,
+    "lon": 81.8362,
+    "name": "Pottuvil"
+  },
+  "43476": {
+    "district": "Badulla",
+    "lat": 6.8329,
+    "lon": 80.9878,
+    "name": "Bandarawela"
+  },
+  "43479": {
+    "district": "Badulla",
+    "lat": 6.9934,
+    "lon": 81.055,
+    "name": "Badulla"
+  },
+  "43486": {
+    "district": "Ratnapura",
+    "lat": 6.6828,
+    "lon": 80.3992,
+    "name": "Ratnapura"
+  },
+  "43495": {
+    "district": "Galle",
+    "lat": 6.0535,
+    "lon": 80.221,
+    "name": "Galle"
+  },
+  "43497": {
+    "district": "Hambantota",
+    "lat": 6.1248,
+    "lon": 81.1185,
+    "name": "Hambantota"
+  },
+  "721501": {
+    "district": "Polonnaruwa",
+    "lat": 7.9403,
+    "lon": 81.0003,
+    "name": "Polonnaruwa"
+  },
+  "821501": {
+    "district": "Monaragala",
+    "lat": 6.8714,
+    "lon": 81.3487,
+    "name": "Monaragala"
+  }
+}

@@ -1,0 +1,3 @@
+# Fallback when systemd timers are unavailable.
+# Install with: crontab -u meteo -e
+*/10 * * * * /opt/meteo-collector/scripts/run.sh >> /var/log/meteo/collector.log 2>&1
