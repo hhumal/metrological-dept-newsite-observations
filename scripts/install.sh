@@ -71,7 +71,7 @@ systemctl daemon-reload
 systemctl enable --now meteo-collector.timer
 
 sudo -u "$SERVICE_USER" "$INSTALL_DIR/scripts/bootstrap.sh" --push || true
-sudo -u "$SERVICE_USER" env METEO_PUSH=0 "$INSTALL_DIR/scripts/run.sh" || true
+sudo -u "$SERVICE_USER" bash -c "cd '$INSTALL_DIR' && python3 -m collector run --no-push" || true
 
 systemctl list-timers meteo-collector.timer --no-pager
 echo "Collector installed. Logs: journalctl -u meteo-collector.service"

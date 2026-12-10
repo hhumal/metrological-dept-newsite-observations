@@ -2,7 +2,15 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-REPO_DIR="$(dirname "$SCRIPT_DIR")"
+ENV_FILE="${METEO_ENV_FILE:-/etc/meteo/env}"
+if [[ -f "$ENV_FILE" ]]; then
+  set -a
+  # shellcheck disable=SC1090
+  . "$ENV_FILE"
+  set +a
+fi
+
+REPO_DIR="${METEO_REPO_DIR:-$(dirname "$SCRIPT_DIR")}"
 cd "$REPO_DIR"
 
 PYTHON="${PYTHON:-python3}"
