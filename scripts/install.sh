@@ -55,6 +55,7 @@ until sudo -u "$SERVICE_USER" env GIT_SSH_COMMAND="ssh -i $KEY_PATH -o Identitie
 done
 
 if [[ ! -d "$INSTALL_DIR/.git" ]]; then
+  install -d -o "$SERVICE_USER" -g "$SERVICE_USER" "$INSTALL_DIR"
   sudo -u "$SERVICE_USER" env GIT_SSH_COMMAND="ssh -i $KEY_PATH -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new" git clone "$REPO_URL" "$INSTALL_DIR"
 fi
 

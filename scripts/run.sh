@@ -13,7 +13,8 @@ fi
 REPO_DIR="${METEO_REPO_DIR:-$(dirname "$SCRIPT_DIR")}"
 cd "$REPO_DIR"
 
-LOCK_FILE="${METEO_LOCK_FILE:-/var/lock/meteo-collector.lock}"
+LOCK_FILE="${METEO_LOCK_FILE:-$REPO_DIR/var/collector.lock}"
+mkdir -p "$(dirname "$LOCK_FILE")"
 exec 9>"$LOCK_FILE"
 if ! flock -n 9; then
   exit 0

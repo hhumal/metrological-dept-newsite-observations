@@ -5,6 +5,16 @@ execute it on the server.
 
 ## Provision
 
+0. From your local machine (Git Bash), if you already hold the VPS key:
+
+   ```bash
+   KEY_PATH=New_VPS/id_rsa bash scripts/provision-remote.sh
+   ```
+
+   This runs the two installer passes, adds the generated deploy key to GitHub with
+   `gh`, and finishes with the timer and first bootstrap. The steps below are the
+   manual equivalent.
+
 1. Clone the repository on the VPS (or copy it), then run:
 
    ```bash
@@ -33,7 +43,8 @@ journalctl -u meteo-collector.service -f
 
 Cron fallback: `deploy/crontab.example`.
 
-`scripts/run.sh` takes an exclusive `flock`, so overlapping runs exit without work.
+`scripts/run.sh` takes an exclusive `flock` on `var/collector.lock`, so overlapping runs
+exit without work.
 `scripts/bootstrap.sh` is safe to re-run; it only fills gaps.
 
 ## Environment (`/etc/meteo/env`)
