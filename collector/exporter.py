@@ -8,7 +8,7 @@ from pathlib import Path
 
 from .config import Settings
 from .sources import SourceResult, Timer
-from .store import read_jsonl, write_if_changed
+from .store import read_json, read_jsonl, write_if_changed
 from .util import Logger, parse_iso
 
 LKT = timezone(timedelta(hours=5, minutes=30), "Asia/Colombo")
@@ -77,10 +77,20 @@ def _write(path: Path, data: bytes) -> bool:
     return write_if_changed(path, data)
 
 
+def _first(*values):
+    for value in values:
+        if value is not None:
+            return value
+    return None
+
+
 def export_three_hourly(settings: Settings, logger: Logger) -> SourceResult:
     timer = Timer()
     result = SourceResult("csv-three-hourly")
     try:
+        registry = read_json(
+            settings.data_dir / "meta" / "three-hourly-stations.json", default={}
+        ) or {}
         stations: dict[str, list[dict]] = {}
         for path in sorted((settings.data_dir / "three-hourly").rglob("*.jsonl")):
             for row in read_jsonl(path, logger):
@@ -92,9 +102,16 @@ def export_three_hourly(settings: Settings, logger: Logger) -> SourceResult:
         out_dir = settings.repo_root / "exports" / "three-hourly"
         for station_id, rows in sorted(stations.items()):
             rows.sort(key=lambda row: row["reportTime"])
-            name = rows[-1].get("stationName") or station_id
+            meta = registry.get(station_id) or {}
+            fallback = {
+                "stationName": _first(rows[-1].get("stationName"), meta.get("name")),
+                "district": _first(rows[-1].get("district"), meta.get("district")),
+                "lat": _first(rows[-1].get("lat"), meta.get("lat")),
+                "lon": _first(rows[-1].get("lon"), meta.get("lon")),
+            }
+            name = fallback["stationName"] or station_id
             filename = f"{safe_name(station_id)}_{safe_name(name)}.csv"
-            rendered = [three_hourly_row(row) for row in rows]
+            rendered = [three_hourly_row(row, fallback) for row in rows]
             if _write(out_dir / filename, render_csv(THREE_HOURLY_COLUMNS, rendered)):
                 result.added += 1
                 result.files.append(f"exports/three-hourly/{filename}")
@@ -106,14 +123,20 @@ def export_three_hourly(settings: Settings, logger: Logger) -> SourceResult:
     return result
 
 
-def three_hourly_row(row: dict) -> dict:
+def three_hourly_row(row: dict, station_meta: dict | None = None) -> dict:
+    meta = station_meta or {}
+
+    def merged(key: str):
+        value = row.get(key)
+        return value if value is not None else meta.get(key)
+
     dt = parse_iso(row["reportTime"])
     return {
         "station_id": row.get("stationId"),
-        "station_name": row.get("stationName"),
-        "district": row.get("district"),
-        "latitude": row.get("lat"),
-        "longitude": row.get("lon"),
+        "station_name": merged("stationName"),
+        "district": merged("district"),
+        "latitude": merged("lat"),
+        "longitude": merged("lon"),
         "datetime": excel_dt(dt),
         "datetime_utc": excel_dt(dt, UTC),
         "temperature_c": row.get("temperature"),

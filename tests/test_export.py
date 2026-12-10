@@ -47,6 +47,38 @@ class ExportFormatTests(unittest.TestCase):
         self.assertEqual(row["temperature_c"], 25.9)
         self.assertEqual(row["station_id"], "43421")
 
+    def test_three_hourly_row_fills_metadata_from_registry(self):
+        row = exporter.three_hourly_row(
+            {
+                "stationId": "43466",
+                "reportTime": "2026-12-04T06:00:00.000Z",
+                "temperature": 31.2,
+            },
+            {
+                "stationName": "Colombo",
+                "district": "Colombo",
+                "lat": 6.9271,
+                "lon": 79.8612,
+            },
+        )
+        self.assertEqual(row["station_name"], "Colombo")
+        self.assertEqual(row["district"], "Colombo")
+        self.assertEqual(row["latitude"], 6.9271)
+        self.assertEqual(row["longitude"], 79.8612)
+
+    def test_three_hourly_row_prefers_row_metadata(self):
+        row = exporter.three_hourly_row(
+            {
+                "stationId": "43466",
+                "reportTime": "2026-12-10T03:00:00.000Z",
+                "stationName": "Colombo",
+                "lat": 6.9271,
+            },
+            {"stationName": "Wrong", "lat": 0},
+        )
+        self.assertEqual(row["station_name"], "Colombo")
+        self.assertEqual(row["latitude"], 6.9271)
+
     def test_rain_gauge_row(self):
         row = exporter.rain_gauge_row(
             {

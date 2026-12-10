@@ -51,6 +51,8 @@ One row per source snapshot in which the station appears, sorted oldest first.
 
 ## Notes
 
+- Station name, district and coordinates are filled for every row from
+  `data/meta/three-hourly-stations.json` when the history row itself does not carry them.
 - Sri Lanka has used a fixed UTC+05:30 offset with no daylight saving since 2006, so the
   conversion does not need a timezone database.
 - Exports cover everything in `data/`; they are a derived view and can be deleted and
