@@ -1,3 +1,4 @@
 ﻿station_id,location,district,river,latitude,longitude,datetime,datetime_utc,mm_24h,current_mm,last_record,last_record_utc,status
 ARGKALU11,"Ekkarella, Opanayake",Rathnapura,Kalu Ganga,6.585556,80.650833,2026-12-10 10:37:14,2026-12-10 05:07:14,0,0,2026-12-10 10:30:00,2026-12-10 05:00:00,
 ARGKALU11,"Ekkarella, Opanayake",Rathnapura,Kalu Ganga,6.585556,80.650833,2026-12-10 11:07:04,2026-12-10 05:37:04,0,0,2026-12-10 11:00:00,2026-12-10 05:30:00,
+ARGKALU11,"Ekkarella, Opanayake",Rathnapura,Kalu Ganga,6.585556,80.650833,2026-12-10 18:07:05,2026-12-10 12:37:05,0,0,2026-12-10 18:00:00,2026-12-10 12:30:00,

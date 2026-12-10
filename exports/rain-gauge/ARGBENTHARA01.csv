@@ -1,3 +1,4 @@
 ﻿station_id,location,district,river,latitude,longitude,datetime,datetime_utc,mm_24h,current_mm,last_record,last_record_utc,status
 ARGBENTHARA01,"District Hospital, Meegahatenna",Kaluthara,Bentara Ganga,,,2026-12-10 10:37:14,2026-12-10 05:07:14,0,0,2026-12-10 09:50:00,2026-12-10 04:20:00,
 ARGBENTHARA01,"District Hospital, Meegahatenna",Kaluthara,Bentara Ganga,,,2026-12-10 11:07:04,2026-12-10 05:37:04,0,0,2026-12-10 11:00:00,2026-12-10 05:30:00,
+ARGBENTHARA01,"District Hospital, Meegahatenna",Kaluthara,Bentara Ganga,,,2026-12-10 18:07:05,2026-12-10 12:37:05,0,2,2026-12-10 17:50:00,2026-12-10 12:20:00,

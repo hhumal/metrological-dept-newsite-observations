@@ -1,3 +1,4 @@
 ﻿station_id,location,district,river,latitude,longitude,datetime,datetime_utc,mm_24h,current_mm,last_record,last_record_utc,status
 ARGKALU08,Theppanawa,Rathnapura,Kalu Ganga,6.771389,80.319444,2026-12-10 10:37:14,2026-12-10 05:07:14,20.5,0,2026-12-10 10:20:00,2026-12-10 04:50:00,
 ARGKALU08,Theppanawa,Rathnapura,Kalu Ganga,6.771389,80.319444,2026-12-10 11:07:04,2026-12-10 05:37:04,20.5,0,2026-12-10 10:40:00,2026-12-10 05:10:00,
+ARGKALU08,Theppanawa,Rathnapura,Kalu Ganga,6.771389,80.319444,2026-12-10 18:07:05,2026-12-10 12:37:05,20.5,0,2026-12-10 18:00:00,2026-12-10 12:30:00,

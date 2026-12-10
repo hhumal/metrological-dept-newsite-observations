@@ -1,3 +1,4 @@
 ﻿station_id,location,district,river,latitude,longitude,datetime,datetime_utc,mm_24h,current_mm,last_record,last_record_utc,status
 ARGNILWALA12,National Cinnamon Research Center,Matara,Nilwala Ganga,6.02861,80.55944,2026-12-10 10:37:14,2026-12-10 05:07:14,0.5,0,2026-12-10 10:10:00,2026-12-10 04:40:00,
 ARGNILWALA12,National Cinnamon Research Center,Matara,Nilwala Ganga,6.02861,80.55944,2026-12-10 11:07:04,2026-12-10 05:37:04,0.5,0,2026-12-10 11:00:00,2026-12-10 05:30:00,
+ARGNILWALA12,National Cinnamon Research Center,Matara,Nilwala Ganga,6.02861,80.55944,2026-12-10 18:07:05,2026-12-10 12:37:05,0.5,7,2026-12-10 17:10:00,2026-12-10 11:40:00,
