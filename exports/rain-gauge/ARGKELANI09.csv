@@ -1,0 +1,6 @@
+﻿station_id,location,district,river,latitude,longitude,datetime,datetime_utc,mm_24h,current_mm,last_record,last_record_utc,status
+ARGKELANI09,Dehiowita Divisional Secretariate,Kegalle,Kelani Ganga,6.98083,80.24055,2026-12-14 13:57:00,2026-12-14 08:27:00,14.5,0.5,2026-12-14 14:40:00,2026-12-14 09:10:00,
+ARGKELANI09,Dehiowita Divisional Secretariate,Kegalle,Kelani Ganga,6.98083,80.24055,2026-12-14 14:37:05,2026-12-14 09:07:05,14.5,1,2026-12-14 14:40:00,2026-12-14 09:10:00,
+ARGKELANI09,Dehiowita Divisional Secretariate,Kegalle,Kelani Ganga,6.98083,80.24055,2026-12-14 14:47:03,2026-12-14 09:17:03,14.5,1.5,2026-12-14 14:40:00,2026-12-14 09:10:00,
+ARGKELANI09,Dehiowita Divisional Secretariate,Kegalle,Kelani Ganga,6.98083,80.24055,2026-12-14 14:57:04,2026-12-14 09:27:04,14.5,1.5,2026-12-14 14:40:00,2026-12-14 09:10:00,
+ARGKELANI09,Dehiowita Divisional Secretariate,Kegalle,Kelani Ganga,6.98083,80.24055,2026-12-14 15:27:03,2026-12-14 09:57:03,14.5,1.5,2026-12-14 15:10:00,2026-12-14 09:40:00,
