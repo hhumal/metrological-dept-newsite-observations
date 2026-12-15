@@ -769,6 +769,13 @@
     "lon": 80.27504,
     "river": "Other"
   },
+  "AWS_C10": {
+    "district": "Nuwara Eliya",
+    "lat": null,
+    "location": "Horton Plains AWS",
+    "lon": null,
+    "river": "Other"
+  },
   "World_Vision 01": {
     "district": "Mannar",
     "lat": 8.77,
