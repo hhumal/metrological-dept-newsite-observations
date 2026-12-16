@@ -776,6 +776,13 @@
     "lon": null,
     "river": "Other"
   },
+  "AWS_C11": {
+    "district": "Nuwara Eliya",
+    "lat": null,
+    "location": "Piduruthalagala AWS",
+    "lon": null,
+    "river": "Other"
+  },
   "World_Vision 01": {
     "district": "Mannar",
     "lat": 8.77,
